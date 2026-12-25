@@ -1096,7 +1096,7 @@
 .btn {
   padding: 12px 28px;
   background: var(--accent);
-  color: var(--on-accent);
+  color: #fff;
   border: none;
   border-radius: 3px;
   font-family: var(--font-heading);

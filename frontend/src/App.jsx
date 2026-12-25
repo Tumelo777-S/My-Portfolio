@@ -16,6 +16,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ProjectDetails from "./components/ProjectDetails";
 import "./App.css";
+import "./theme.css";
 
 function getProjectSlug() {
   const match = window.location.hash.match(/^#project\/([^/]+)$/);
@@ -27,6 +28,17 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [projectSlug, setProjectSlug] = useState(getProjectSlug);
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    window.localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
 
   const returnToProjects = useCallback(() => {
     window.history.pushState(null, "", "#portfolio");
@@ -93,7 +105,15 @@ function App() {
           <ProjectDetails project={project} onBack={returnToProjects} />
         ) : (
           <>
-            <Hero profile={data.profile} />
+            <Hero
+              profile={data.profile}
+              theme={theme}
+              onToggleTheme={() =>
+                setTheme((currentTheme) =>
+                  currentTheme === "light" ? "dark" : "light",
+                )
+              }
+            />
             <About about={data.about} profile={data.profile} />
             <Skills skills={data.about.skills} />
             <Resume

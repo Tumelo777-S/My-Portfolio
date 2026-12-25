@@ -30,13 +30,13 @@ const getProfile = (today = new Date()) => {
 };
 
 const about = {
-  bio: `I am a final-year Computer Science and Informatics student at the University of Johannesburg with a strong passion for software development, problem-solving, and creating practical applications. I have gained valuable industry experience through a Software Developer Learnership at JBS Solutions.
+  bio: `I am a Computer Science and Informatics graduate from the University of Johannesburg (2026), with a strong passion for software development, problem-solving, and building innovative solutions that address real-world challenges. I have gained valuable industry experience through my participation in a Software Developer Learnership at JBS Solutions, where I developed practical skills in building enterprise software solutions and working within professional development teams.
 
-With a focus on continuous growth and hands-on learning, I was recognized as Top Programming Talent at the JBS Gritlab Africa Bootcamp 2024. My technical skills include C#, ASP.NET Core, Java, Python, SQL, JavaScript, Bootstrap, and WCF Services. I enjoy developing full-stack solutions and turning concepts into working systems.
+Driven by continuous learning and professional growth, I was recognised as Top Programming Talent at the JBS Gritlab Africa Bootcamp in 2024, achieving an overall average of 88%. My technical skills include C#, ASP.NET Core, Java, Python, SQL, JavaScript, TypeScript, React, Node.js, Bootstrap, Docker, and WCF Services. I enjoy developing full-stack applications, exploring new technologies, and transforming ideas into functional, reliable software solutions.
 
-Beyond coding, I bring strong collaboration, analytical thinking, and adaptability skills. I approach challenges with courage and determination in all my work.
+Beyond my technical abilities, I am a resilient, adaptable, and determined individual with strong analytical thinking, communication, and collaboration skills. I thrive in challenging environments, learn quickly, and remain focused and productive under pressure. I value teamwork, integrity, and continuous improvement, and I approach every opportunity with a willingness to learn and contribute meaningfully.
 
-I'm always open to connecting with like-minded professionals, mentors, and opportunities in the technology industry.`,
+My long-term ambition is to become a highly skilled software engineer and technology leader, contributing to innovative projects that positively impact people's lives. I am always open to connecting with like-minded professionals, mentors, and organisations that value innovation, collaboration, and professional development.`,
   skills: [
     { name: "C#", level: 92 },
     { name: "ASP.NET Core", level: 88 },
@@ -56,7 +56,7 @@ const education = [
   {
     id: 1,
     degree: "Bachelor of Computer Science and Informatics",
-    period: "2022 — Present",
+    period: "2022 — 2026",
     school: "University of Johannesburg",
   },
   {

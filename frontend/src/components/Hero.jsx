@@ -9,7 +9,7 @@ const BUILD_CATEGORIES = [
   "interactive simulations",
 ];
 
-export default function Hero({ profile }) {
+export default function Hero({ profile, theme, onToggleTheme }) {
   const [categoryIndex, setCategoryIndex] = useState(0);
 
   useEffect(() => {
@@ -24,6 +24,8 @@ export default function Hero({ profile }) {
   }, []);
 
   if (!profile) return null;
+
+  const [firstName, ...remainingNames] = profile.name.split(" ");
 
   return (
     <section id="hero" className="hero">
@@ -58,23 +60,34 @@ export default function Hero({ profile }) {
               </a>
             )}
           </div>
+          <button
+            type="button"
+            className="hero__theme-toggle"
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+            aria-pressed={theme === "dark"}
+            onClick={onToggleTheme}
+          >
+            <span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span>
+            {theme === "light" ? "Dark" : "Light"}
+          </button>
         </header>
 
         <div className="hero__content">
-          <p className="hero__eyebrow">FINAL-YEAR COMPUTER SCIENCE STUDENT <span> / </span> JOHANNESBURG</p>
+          <p className="hero__eyebrow">SOFTWARE DEVELOPER <span> / </span> JOHANNESBURG</p>
           <h1 className="hero__greeting">
-            <span>I build</span>
+            <span>{firstName}</span>
+            <span>{remainingNames.join(" ")}</span>
+          </h1>
+          <p className="hero__role" aria-live="polite" aria-atomic="true">
+            <span>I build </span>
             <span
               key={BUILD_CATEGORIES[categoryIndex]}
-              className="hero__headline-accent hero__headline-swap"
-              aria-live="polite"
-              aria-atomic="true"
+              className="hero__role-category"
             >
               {BUILD_CATEGORIES[categoryIndex]}
             </span>
-            <span>for real-world problems.</span>
-          </h1>
-          <p className="hero__role">{profile.subtitle}</p>
+            <span> for real-world problems.</span>
+          </p>
           <div className="hero__actions">
             <a className="hero__action hero__action--primary" href="#portfolio">
               VIEW SELECTED WORK <span aria-hidden="true">↗</span>

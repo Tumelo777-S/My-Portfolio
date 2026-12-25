@@ -20,6 +20,8 @@
   --surface-strong: #e7dfd2;
   --surface-soft: #faf7f1;
   --shadow: rgba(49, 40, 29, 0.12);
+  --hero-role-color: #fff;
+  --on-accent: #fff;
 }
 
 [data-theme="dark"] {
@@ -27,10 +29,10 @@
   --bg-sidebar: #11110f;
   --bg-section: #11110f;
   --bg-card: #1d1c19;
-  --text: #f2eee7;
+  --text: #000;
   --text-muted: #b8b1a7;
-  --text-light: #ded7cd;
-  --text-inverse: #f2eee7;
+  --text-light: #000;
+  --text-inverse: #000;
   --accent: #d64a43;
   --accent-hover: #eb625b;
   --accent-glow: rgba(214, 74, 67, 0.26);
@@ -38,6 +40,8 @@
   --surface-strong: #25231f;
   --surface-soft: #171614;
   --shadow: rgba(0, 0, 0, 0.38);
+  --hero-role-color: #000;
+  --on-accent: #000;
 }
 
 body {
@@ -240,7 +244,7 @@ a:hover {
 .hero__role {
   width: fit-content;
   margin: 8px 0 0;
-  color: #fff;
+  color: var(--hero-role-color);
   font-family: var(--font-script);
   font-size: clamp(2.2rem, 4vw, 4.2rem);
   font-weight: 600;
@@ -279,14 +283,14 @@ a:hover {
 .hero__action--primary {
   border-color: var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   box-shadow: none;
   animation: none;
 }
 
 .hero__action--primary:hover {
   background: var(--accent-hover);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .hero__footer {
@@ -537,7 +541,7 @@ a:hover {
 .btn {
   border-radius: 0;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 700;
